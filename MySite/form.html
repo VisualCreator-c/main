@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма обратной связи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header>
+        <h1 class="highlight">Сайты:</h1><br>
+        <nav class="container">
+            <a href="index.html">Главная</a> | 
+            <a href="structure.html">Структура</a> |
+            <a href="state.html">Статистика</a> | 
+            <a href="resume.html">Обо мне</a> | 
+            <a href="register.html">Зарегистрироваться</a>
+        </nav>
+    </header>
+    
+    <main class="container">
+        <section>
+            <h2>Форма заявки</h2>
+            
+            <form action="" method="POST">
+                
+                <!-- Имя -->
+                <div>
+                    <label for="name">Ваше имя:</label><br>
+                    <input type="text" id="name" name="name" placeholder="Иван Иванов">
+                </div>
+                <br>
+                
+                <!-- Email -->
+                <div>
+                    <label for="email">Ваш Email:</label><br>
+                    <input type="email" id="email" name="email" placeholder="example@mail.ru">
+                </div>
+                <br>
+                
+                <!-- Телефон -->
+                <div>
+                    <label for="phone">Телефон:</label><br>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00">
+                </div>
+                <br>
+                
+                <!-- Выпадающий список -->
+                <div>
+                    <label for="city">Ваш город:</label><br>
+                    <select id="city" name="city">
+                        <option value="">Выберите город</option>
+                        <option value="moscow">Москва</option>
+                        <option value="spb">Санкт-Петербург</option>
+                        <option value="ekb">Екатеринбург</option>
+                    </select>
+                </div>
+                <br>
+                
+                <!-- Сообщение -->
+                <div>
+                    <label for="message">Сообщение:</label><br>
+                    <textarea id="message" name="message" rows="5" cols="40" placeholder="Ваш текст..."></textarea>
+                </div>
+                <br>
+                
+                <!-- Чекбокс -->
+                <div>
+                    <input type="checkbox" id="agree" name="agree">
+                    <label for="agree">Согласен на обработку данных</label>
+                </div>
+                <br>
+                
+                <!-- Радио-кнопки -->
+                <div>
+                    <p>Как связаться?</p>
+                    <input type="radio" id="contact_email" name="contact" value="email">
+                    <label for="contact_email">Email</label>
+                    <input type="radio" id="contact_phone" name="contact" value="phone">
+                    <label for="contact_phone">Телефон</label>
+                </div>
+                <br>
+                
+                <!-- Кнопка отправки -->
+                <button type="submit">Отправить</button>
+                <button type="reset">Очистить</button>
+                
+            </form>
+            
+        </section>
+    </main>
+    
+    <footer>
+        <p>© 2026 Мой первый сайт</p>
+    </footer>
+    
+</body>
+</html>

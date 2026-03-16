@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Резюме — Артём</title>
+</head>
+<body>
+    <!-- ШАПКА -->
+    <header>
+        <h1 class="highlight">Сайты:</h1><br>
+        <nav class="container">
+            <a href="structure.html">Структура</a> | 
+            <a href="index.html">Главная</a> | 
+            <a href="form.html">Форма</a> | 
+            <a href="state.html">Статистика</a> | 
+            <a href="register.html">Зарегистрироваться</a> 
+        </nav><br>
+        <h1>Ропот Артём</h1>
+        <p>Начинающий веб-разработчик</p>
+        
+        <nav class="container">
+            <a href="#about">Обо мне</a> | 
+            <a href="#skills">Навыки</a> | 
+            <a href="#experience">Опыт</a> | 
+            <a href="#contact">Контакты</a>
+        </nav>
+    </header><br><br>
+    
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main>
+        
+        <!-- Секция 1: Обо мне -->
+        <section id="about">
+            <h2>Обо мне</h2>
+            <p><img src="img1.jpg" alt="Я"><br>Я Ропот Артём и мне 14 лет. Я изучаю программирование, сейчас изучаю HTML.</p>
+        </section><br>
+        
+        <!-- Секция 2: Навыки -->
+        <section id="skills" class="card">
+            <h2>Навыки</h2>
+            <ul class="skill-list">
+                <li>🐍 Знаю Python</li>
+                <li>🌐 Изучаю HTML</li>
+                <li>🎮 Люблю программировать</li>
+            </ul>
+        </section><br>
+        
+        <!-- Секция 3: Опыт работы -->
+        <section id="experience">
+            <h2>Опыт работы</h2>
+            <table border="10" cellpadding="5" cellspacing="0" class="container">
+                <thead>
+                    <tr>
+                        <th>Мой опыт</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Знаю термины</td>
+                    </tr>
+                    <tr>
+                        <td>Знаю Python</td>
+                    </tr>
+                    <tr>
+                        <td>Понимаю ООП</td>
+                    </tr>
+                    <tr>
+                        <td>Создавал игры на Godot и сайты на HTML 5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section><br>
+        
+        <!-- Секция 4: Контакты -->
+        <section id="contact">
+            <h2>Связаться со мной</h2>
+            <form action="" method="post" class="container"><br>
+                <div>
+                    <label for="message">Сообщение:</label><br>
+                    <textarea id="message" name="message" rows="5" cols="40" placeholder="Ваш текст..." required></textarea>
+                </div>
+
+                <div>
+                    <label for="name">Имя:</label>
+                    <input type="text" id="name" name="name" placeholder="Иван Иванов">
+                </div>
+
+                <div>
+                    <label for="email">Почта:</label>
+                    <input type="email" id="email" name="email" placeholder="mail@example.com" required>
+                </div>
+
+                <div>
+                    <label for="subject">Тема:</label>
+                    <input type="text" id="subject" name="subject" placeholder="По поводу сотрудничества" required>
+                </div>
+
+                <div>
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                </div><br>
+
+                <button type="submit">Отправить</button>
+            </form>
+        </section>
+        
+    </main>
+    
+    <!-- ПОДВАЛ -->
+    <footer><br><br><br><br>
+        <p>© 2026 Артём. Все права защищены.</p>
+        <p>
+            <a href="mailto:artem.jopod@gmail.com">Email</a> |
+            <a href="https://t.me/ZXCSkyDi">Telegram</a>
+        </p>
+    </footer>
+    
+</body>
+</html>

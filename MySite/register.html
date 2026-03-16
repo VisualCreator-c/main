@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Регистрация</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <header>
+            <h1 class="highlight">Сайты:</h1><br>
+            <nav class="container">
+                <a href="index.html">Главная</a> | 
+                <a href="structure.html">Структура</a> | 
+                <a href="state.html">Статистика</a> | 
+                <a href="resume.html">Обо мне</a> | 
+                <a href="form.html">Форма</a>
+            </nav>
+            <br>
+            <h6 class="container">Это регистрация в казино, и деньги мы не возвращаем</h6>
+            <h2>Регистрация</h2>
+        </header>
+
+        <main class="container">
+            <section>
+                <form action="" method="post">
+                    <br>
+                    <h3>Введите имя:</h3>
+                    <div>
+                        <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+                    </div>
+
+                    <h3>Введите почту:</h3>
+                    <div>
+                        <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                    </div>
+
+                    <h3>Введите пароль:</h3>
+                    <div>
+                        <input type="password" id="password" name="password" placeholder="********" required>
+                    </div>
+
+                    <h3>Подтвердите пароль:</h3>
+                    <div>
+                        <input type="password" id="password1" name="password_confirm" placeholder="********" required>
+                    </div>
+
+                    <h3>Выберите дату рождения:</h3>
+                    <div>
+                        <input type="date" id="birthday" name="birthday" required>
+                    </div>
+
+                    <h3>Выберите ваш пол:</h3>
+                    <div>
+                        <input type="radio" id="women" name="gender">
+                        <label for="women">Женский</label>
+                        <input type="radio" id="men" name="gender">
+                        <label for="men">Мужской</label>
+                    </div>
+
+                    <h3>Сколько готовы потерять?:</h3>
+                    <div>
+                        <input type="checkbox" id="1" name="1">
+                        <label for="1">1$</label>
+                        <input type="checkbox" id="10" name="10">
+                        <label for="10">10$</label>
+                        <input type="checkbox" id="100" name="100">
+                        <label for="100">100$</label>
+                        <input type="checkbox" id="1000" name="1000">
+                        <label for="1000">1000$</label>
+                        <input type="checkbox" id="10000" name="10000">
+                        <label for="10000">10000$</label>
+                    </div>
+
+                    <h3>Отзыв?:</h3>
+                    <div>
+                        <textarea id="message" name="message" cols="20" rows="5" placeholder="Ваш текст..."></textarea>
+                    </div>
+
+                    <br>
+                    <div><br>
+                        <button type="submit">Регистрация</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+
+    </body>
+</html>

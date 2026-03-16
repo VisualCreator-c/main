@@ -1,0 +1,160 @@
+/* Это комментарий — браузер его игнорирует */
+
+h1 {
+    color: blue;
+    font-size: 30px;
+    text-align: center;
+}
+
+h2 {
+    color: red;
+    font-size: 24px;
+    text-align: center;
+}
+
+h3 {
+    color: greenyellow;
+    text-align: center;
+}
+
+h6 {
+    color: white;
+    text-align: center;
+}
+
+select {
+    color: brown;
+    text-align: center;
+}
+
+img {
+    text-align: center;
+    width: 350px;
+}
+
+.highlight {
+    background: yellow;
+}
+
+.tab {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: right;
+}
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+table {
+    background: rgba(255, 255, 255, 0.795);
+    font-size: 18px;
+    text-align: center;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+ul {
+    font-size: 16px;
+    text-align: left;
+}
+
+ol {
+    font-size: 16px;
+    text-align: left;
+}
+
+/* Карточка секции */
+.card {
+    background: #f9f9f9;
+    border-left: 4px solid #4CAF50;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 8px;
+}
+
+/* Заголовок внутри карточки */
+.card h2 {
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+/* Список навыков */
+.skill-list {
+    list-style: none;  /* убираем стандартные точки */
+    padding: 0;
+}
+
+.skill-list li {
+    padding: 8px 0;
+    font-size: 16px;
+    color: #34495e;
+}
+
+.skill-list li::before {
+    content: "✓ ";
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box; /* чтобы padding не увеличивал ширину */
+}
+
+#contact button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#contact button:hover {
+    background: #45a049;
+}
+
+p {
+    text-align: center;
+    font-size: 18px;
+    padding: 10px;             /* отступ внутри, между контентом и рамкой */
+    margin: 20px auto;         /* внешний отступ: 20px сверху/снизу, auto центрирует по горизонтали */
+}
+
+a {
+    color: forestgreen;
+    font-size: 18px;
+}
+
+input {
+    color: black;
+    font-size: 18px;
+    text-align: center;
+}
+
+label {
+    color: black;
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    color: black;
+    font-size: 18px;
+    text-align: center;
+}
+
+textarea {
+    color: black;
+    font-size: 14px;
+    text-align: left;
+}
