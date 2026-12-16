@@ -1,0 +1,410 @@
+"""Apply the RC34 interface update to an RC18–RC33 source installation."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+from uuid import uuid4
+
+
+FILES = json.loads(r'''{
+  "src/jarvisai/__init__.py": [
+    "be00e3d42e5afe94463fb054d08d6bc03e22b19dda0eac914fc17d9b35e5b8e8",
+    [
+      "0e5637e439b9354f5bc5d7c454a27f3dba0a242e22c9bdac92c00fa5c8f2d1fc",
+      "36e04e7216a955c13ed5f7afd4cd25311a05f3721e957b38ed3129f6dec0abcb",
+      "3f2e5aa3ea6b7865e96c67375761b39519376f3212a4bbdbeabf0af26ac172fe",
+      "4191e07434d9380e49afe21df74db4b28166fa5dc4087267ac771c6c7eae44b2",
+      "6d77b56e16766794c4959f7c0dbcdd454ebcd7533a72136cc244a6444225a9ce",
+      "8becc5227721338c1bf8664493216b4941ed91bee62197b06f1e0108c3594279",
+      "9157088701a6bda0789d4e309379d41e26b7dd25731b1487631da3ef16fcb02c",
+      "b06d9aaafd426ddc05afa1821b033841205f5b4e45683916e15ddd7b02e59bc7",
+      "baed43cebff5bfb555693157971ad62a76f4414855fbc43e3ecfd46462de0b0e",
+      "c48107466db6684294b88c2be3cc27cd37d0533daee441bd4ca7235067cd9d15",
+      "d39f5f284aa96212aa7317d37b216eb0385a35ccb3b12bc7aaad63ada06ddfb2",
+      "db8817e34b637c4d28588073ba9216c8f9c615c09eede4642398576c6f8602d3",
+      "e1973f0e5ee4f2d960a1c3caaf91e844fe5647d30e7f4c1d033ea7b1abdf6613",
+      "e253c116d4c0f4d4b8ee4565014e63a0368b7061ba76d1e152f3ee833107aa55"
+    ]
+  ],
+  "src/jarvisai/agent/nlu/slots.py": [
+    "04eb1be0608a6a5fb71d0b13fe012c1943e6f7247e9cad4655567087196c8fd5",
+    [
+      "677a353824e0990cad8d84a5167cf2ea62aef5b6d0761134bf2ccac8c9c2bd7d"
+    ]
+  ],
+  "src/jarvisai/app.py": [
+    "3eb32c4de85bd7bc0cb4d1df000da1311f58228797f9e83e0a5449cedcf6573d",
+    [
+      "01f5a3258a1f20486a00ecdc3a948c255601e2134de1ce4edd5e6cb9348288a7",
+      "2407465edf738a4455cb2524903671b2bcbaf84de76b67b91ad7e4099705a5ce",
+      "2d7e197d588771055eb093d809b0e29cb61847f1f50599f4620a1dfa1bf359b1",
+      "599f42c6172ff934a2a940471cedb43912ec412282e0ecb1e2aa116f5e70cd58",
+      "7e390059f546f216c98159e41ca98c4e21679768119357ea0192b1bc9caeb4d1",
+      "8de12c50d97a6972fa9733a31d21e01307edc432f1036cdeb8d8368cca24ec22",
+      "9d573744847c8011c2d8282683675b27f9e7301aed1f4f38286ca3d553b49996",
+      "b47883b926ddb9fe1eea915dd653aa97b38495f450df60afcb3948c9a2a40699",
+      "b995b08ce6c2e2864967f966f25ab9984a5516d30cec0b0f906db6d92cf4d2c5",
+      "c2353a065f952cf95b5a9f2b2d9abbdb631770bd337cf9d26c758ae6d384a87e",
+      "cb8e50aef9d96962eafc22da37fbb8921e812de733317c7f784de8d067062591",
+      "d6b88d0050aafec0a554ad0fb2f6f69472a099f6ffb3e0a6c617d09efdc125fa",
+      "dbd7b313d3886d4514463bca6b1c18bee6c7c557d4128a05c2f818636f5e5817",
+      "e3d9cf8f2bd466bea90862b7828454d8704f536a902c3cd4264ff24977db72df",
+      "f2885a30a2b856d8c62c8311160fe21788a651bc86dc0c622f78a57849a21f8c"
+    ]
+  ],
+  "src/jarvisai/core/types.py": [
+    "cae9ab52ae7ffbc4acef4a3ddee9589fdf8c041a78d57982f3c040735f1da944",
+    [
+      "bfde5cdca50c1d4c1d62f4e3686cee772bacd9c4b46e04a462662495e42c6be8",
+      "ddc80cabadaeca27ffe3ef56e5cb5aee49ace7ab32bce09a4783c51a2f88cb32"
+    ]
+  ],
+  "src/jarvisai/tools/builtin.py": [
+    "f6de0af541a875482b74e3ff2a82819ed75f75df31a83df737a5c7f6dee8acf4",
+    [
+      "57399002667911622facb187a7b99879d221498727403bc7c2487217d325099e",
+      "592fd5cc82d5c7fee2d9c32d141a2f40478f513b849871796f096c82482b445d",
+      "6a52d69856eb5e839864eed3c2fb962e26909706a679d0e8525a213c1f4f659b",
+      "aba0c18daed16d59249ab41225aea954b984adf5d374f29aecc4304aaeafbcfb",
+      "b1720a76b35439c7e1525f6ab91cd0e74a9bf95192d8b27cd633aa89fe5bd41c",
+      "f1f0a9859d00eed87167a23793d4310b83869b0d2340e530119f0a49ae66a08b"
+    ]
+  ],
+  "src/jarvisai/tools/catalog.py": [
+    "652c75d4702f82023ffd0aaf329d216fb7bc6d128160e0ee81a0b203fa101321",
+    [
+      "606ab6f5a4c24dbbf2031cae2a2500dffd516bcd859926c7e4688067f6b5b462",
+      "8158c7b129c725481ceabf111907293fd570e00cffa598265f7129014cd6e078"
+    ]
+  ],
+  "src/jarvisai/ui/main_window.py": [
+    "fdfe307b4ed262fb76d1f38bdf4a9b1f10b17443b7056d2ff94eb948dbc5b887",
+    [
+      "4050402ee1e773a32ffcd766cb2560d02e5c261d00aa303b76ce3e4e1112100f",
+      "6dd26dd8d796644de5f4c10cebfb97e7418a12e15b10d451eec365e5e7b182b4",
+      "7eafb26490007274d05580a44f658b1dc1cfe8e5d1071d48b1290c125cbd5564",
+      "d4f63a7a291330a8310a0eb1a17a427ff4ab2035eb063bac460558bc1f9f2ecd"
+    ]
+  ],
+  "src/jarvisai/ui/pages/macros_page.py": [
+    "75db6be3c244e5e8bdd6534cbee399b7281aab0a3696e5c49ef7169aabc71d9c",
+    [
+      "24f1a01407a46d0c1386121db28b7607f2db5e4b07f3d2249d1b99fad22efaf0",
+      "4d9daaa89f56f307dcf2ceb2c9bc017feb20d401707bf0c13948c78f5e314550",
+      "5830004554c74576a1132687d06a951c57b8474809bedae4b3dac167b8342e23",
+      "6d8c90ce297907bc40a4b0d4f48384685da53efe6a885a2b93c793836ae40bbc",
+      "e8d3600263c4dd13c2ed1c91136d50fe585583d7516b9c2ba1b0a44a327e258d",
+      "eda5c3ecd250257dfeeab7aff5edee5a4d5820596b28264fd38b01b80b6c31d1"
+    ]
+  ],
+  "src/jarvisai/ui/pages/workflow_editor.py": [
+    "af267c987c1db4c77af36106c398fb659bf9990351bb09fa3bcc87c06ab5952e",
+    [
+      "068fe60f83596fa30bca0881f1ed580c8ef1d12af8b015ef84907981f9cc0a00",
+      "9eaeb9e2e18ae51818ed921112597b4a5c75c28eb073cc2a937d2a4f720ae74b",
+      "e8be72eba7b46c9dc536005904464ddf98afa6f33281b8b4f9082562b5a27ca5"
+    ]
+  ],
+  "src/jarvisai/ui/pages/workspace_page.py": [
+    "d62cbb0c0662cead9e896355901d76d1fe30106a707d9fcb6a3997a6b82f0679",
+    [
+      "b5d95011f849118fbaa8ccd9d14dbf62b59de696e242c7e375c09727e3aba676"
+    ]
+  ],
+  "src/jarvisai/ui/sidebar.py": [
+    "d828e9239aded064ad2456cc55b70f93e0fa1a497529071628d4f2db34afba7d",
+    [
+      "4f2ee29ac767db9c447ff3aa72bb5afb83e32d09857a1d3b9767699b96973c09",
+      "6075f54a04c438bdfa234f30c1b31b0d47e01d62b7bda7e65d6d2cd326ee9239",
+      "88c8ee2ae856fc31548e6e688bcbb9b91597843f551b1b8e96c89d9af71bd5f3"
+    ]
+  ],
+  "src/jarvisai/ui/theme.py": [
+    "0ca62a66b5557a52babb2d40473508f10ab0ae6caea0d079b32ba08a50107ac7",
+    [
+      "4850393c68201f9bf3187c780757aacbd845f23b99ff37fb8bb4bd9ba8ef4fce",
+      "b5a08756e993260b552121799800a1e25bc44ba89481811a9c3767eb1426c558"
+    ]
+  ],
+  "src/jarvisai/ui/title_bar.py": [
+    "85d5f347aa6a4f063715ad05248781e32516e6507af72a7c3bda4dcd53c9eb2a",
+    [
+      "2065c9a39041d615b7604f95ead82ddd9b7d27f0cc78ecdbc88debfc09d5b9c2",
+      "42b45e2d0066ed0d2cc43d3e9823b8455f136017e464586c6cfb5cb4ec19d343",
+      "dad23bd11e351e02115bb6f229af3ea5f1c99cc30e1817fbe44b3727effcca02"
+    ]
+  ],
+  "src/jarvisai/ui_automation/integrations.py": [
+    "1ad538ddf31927e9f6d955425e38aa29e42f41d74c0d1e1e0b5659b9c1afe811",
+    [
+      "306a8b2638d92494ea596fabb832b08769c232b9df5f971a7ceb076aad9fd87f",
+      "9118ca52cf5fe1781558d595b5f68e36d329dd41b4e7a008fca017cf9ad823b0",
+      "d58a200656c957dd032c8e6e18b57df7070189eb1f1be5d94c89886cac69b42b"
+    ]
+  ],
+  "src/jarvisai/ui_automation/windows.py": [
+    "6247a7d9b879503be347267f8764c1d17cff04115445af5d049ed17fbba86db0",
+    [
+      "0530326fc8e670ae262877e06fc7fbf60ec2202c3aa1e8eb60c119113d5f2bd2",
+      "0d621e4af9faad6f12bfc7595b1219b8aed6a1f433b0a641c15cbe016831b28a",
+      "38b02a4a272e9e23c7e7a4824ffe44eced2bf44d1ad66c7743083041ad60e9a7",
+      "bc6835175fcc109ab2250c7e1106c34205076c303c144c4ea0d428305c1150a8",
+      "c92bb7a3f73c8b5a2ed8b9e7aca7128a4f5d041433fa1c06bf967bae4924d1d9"
+    ]
+  ],
+  "src/jarvisai/winctl/api.py": [
+    "f82f86aff566b7ea8ca94995812e6bb6a128d8e9f73a93afedc2d78e90aae5f2",
+    [
+      "bf8a852faed2c025ecde4c3df89cdd4794e5e858b8ad76b6a958bcac2fb1a19e"
+    ]
+  ],
+  "src/jarvisai/winctl/manager.py": [
+    "27149d6c5c5606413fdd344ad5bfd4f73d6d33245eb12e3fa6ca0bc4b6afd742",
+    [
+      "0631fdca44c2d946dc8c431c36db7593cbae37e6f87f9f920a7b7580326d592a",
+      "ccf71a5c6cb185b3c3e4caabddb30083c495587a8d16a65a7ce058f047a097cd",
+      "e17853fb295611927b429040eb8a433be3295bc38c2cbb52e05d18e2ce5089f9"
+    ]
+  ],
+  "src/jarvisai/workflows/conditions.py": [
+    "6306e23a4e5c37c45719425b7497b5dd0603351fe3ee152f08e75c5c5f952bfc",
+    [
+      "d73120c167501071d2919b4faf1ea00c1b6b4d9ae0de26e05305a31914c4e91e"
+    ]
+  ],
+  "src/jarvisai/workflows/limits.py": [
+    "f98b4342d6c0a1e0d9627f7c961f90925ae6cf0f47b17ddd4cb541e20544b746",
+    [
+      "301d85c3cb7c3a30facc76d6bc6b1cc81ae979ae50fca6a18d42814c5d3f9f4c",
+      "6eb1a268b6b139b4218505fe17de8be00b3ff144b45e1c64358ca66ac27404c1"
+    ]
+  ],
+  "src/jarvisai/workflows/service.py": [
+    "e7afbd20d7e5c66724ba6dd5fd99996e6c526e85424505c0c4984e847e11d6fa",
+    [
+      "91302a4f52c5ffa0e67dc69f5cc06931376c6bc54747c546b0d75e5e59a9458e",
+      "ee25ddee943da6f254c3d9236f5b11145cc05ff7d105567b82f0be60558c695a"
+    ]
+  ],
+  "src/jarvisai/workflows/store.py": [
+    "11bf79ba43f43ed4c64e61a970256ad4b7323ee373d9b358e4f99918783627b5",
+    [
+      "38a514ee3bf5a0688df15ed6fc2ee56198c56f18d5797ba9e01cfe8f7774b822"
+    ]
+  ],
+  "src/jarvisai/chat/conversation.py": [
+    "47df8ba73c472a2d82ff63bf7e7047c1e3edb979f1d259f5e05c3019172b41f6",
+    [
+      "2d2d95260c33da491cfcc74741115000d1438ac6a7be03bc4729f289372688ba"
+    ]
+  ],
+  "src/jarvisai/chat/local_models.py": [
+    "819ac304483057795740de06e228c0010e2cede85d54a7ed46eafd16c70cfbec",
+    [
+      "580f43387583f64665906fb5a388ff9365f4caf8bfbd30a7b00f94e528a0dc8f",
+      "8c51f574b9fe291d910499db4eb3a7bf4f96b3965d1d16d3a71cc2bfcbe52595",
+      "9eb8a17e28bf23bbc5552a87bd5857d63d75d4a7fab36d0e4a79da4d2b6435d5",
+      "ad7bb8442d734478a8d8c1dc3c5060cd4752383a3e679df5e89d4cbb6dd1f8b9"
+    ]
+  ],
+  "src/jarvisai/storage/history.py": [
+    "688873f765e83277cb2a0ab4f8bc6f6131a922be07a5dcc9b73b0f4b880dd828",
+    [
+      "48c6012f9e13123a7c174ba54c5df6281f27541ca0cbd31a4fb0991bfcc7198a",
+      "61526e5f5bdcd1c9dad8af0cce893df4debca717ba08d0d6cce43ea58b3ac718",
+      "a72bb692f2705039a5cddda84ccc3800e42f2c72def4c0d2dd182a7136239cb3",
+      "edcf4b111cd3ee2f4ef7ae9593d53b73a283dcd84292798b821193f4a5afae65"
+    ]
+  ],
+  "src/jarvisai/ui/pages/chat_page.py": [
+    "d9de2cd0e372ccfea34b08a17ef96b3d2cdb7136879b47ef4d3d7c476179be82",
+    [
+      "045d1fe0f9203e62588df945e43b93e6e46d2d3daaef408fc4c335313eec81f5",
+      "088bdf561a3a65df339d66319148cfa485f95f88a3c09dc4e6becbd9aabff6dc",
+      "547d36def92dc48e92d44508463cdd36756770ba46d5a595cbe045601c2f5d1a",
+      "6c08fdec519ca22c0db6bdabe5717d6795cf2aaa7a9c5d16b963ee6fa2145a15",
+      "cf3b1a9b70694ce6ecbd45a835efc9b714fab05370f5295bc25742c064b25774",
+      "e9e09c456db58eb470287bf6cce49e94c8837cf4ce9fe2ce83d7e9d6a6fa942b",
+      "f632ce1675a9dc493658bce1fc3fcfcc84b8eaed9ac513743d0194a42722a49d",
+      "fe1da727d84702a8b3304484e461cda65db080aaf98632782083baa66ec37749"
+    ]
+  ],
+  "tests/test_stage64c_ui.py": [
+    "114f20f6d6b01ba2711d972e46059da858a4d73d2c4ac641e6bc57e1380f859f",
+    [
+      "9ad2b408538c5e2cd75ffa4e4496eff3088c9b9995e6e6ea7d8d3b0a25f30338"
+    ]
+  ],
+  "src/jarvisai/chat/generation.py": [
+    "ac95b76ef8208f0aebb5959eaa7f76f2b48cae43663b340f353106e89febf555",
+    [
+      "39f687a4bdd57789f21949e3c2e850616981f54975dc8e753a83550f07fba061",
+      "919a8e3bbe8c0ba0bf3cec452d8353711d9e570ab5464ffa4d218e506d3aa689"
+    ]
+  ],
+  "tests/test_stage64d_reliability.py": [
+    "8caed5d6421d8920bca0f89b6565b84a12472e278d90441db76757d8578815f8",
+    [
+      "ec169d7657aa8306970e79c9783d4f8ebeb0c4934a17649dba77e2eead9eb8a9"
+    ]
+  ],
+  "src/jarvisai/i18n/strings.py": [
+    "3b879b8b040ecd9b66e0b92cc65d748641852cfdd02b34630f387d8ed2adec23",
+    [
+      "4727a3ea2c7121a84a0e59288896e39fe2d74de4dce7dfa83c98bd7fe525aed5",
+      "c8fca9de682913f956865917a16bc951cb5e983bb63a67e8b0bec6e4d6ab884a"
+    ]
+  ],
+  "tests/test_stage64g_ui_workspace.py": [
+    "77421abd4092a3c8d334bd2090cf976486efd573818bf0d7a3b51129cd466118",
+    [
+      "2f6adc0d44d759d5e1a6d899db8adf9b18ee02af9588be8c503853cf8bdb2028"
+    ]
+  ],
+  "tests/test_subscription_ui.py": [
+    "88803a80b1457a03c64e67866f104149ebf1f8a11d8c2d0d902c92a766bf227c",
+    [
+      "88633a895d86b1d9c11ae935147eb2c27fdfcb9f1b2642fd595917c03934837b"
+    ]
+  ],
+  "tests/test_workflows_ui.py": [
+    "07c241f22520b94aded190f8b7d5b5ec65224a118b0adbec8039a4fdcf1bc47e",
+    [
+      "6c9da3c5fabd2e139274d7c28d919946a80ac2215b8343ca4abc9c5e42f30215"
+    ]
+  ],
+  "tests/test_stage66d_saved_workflow_chat_markdown.py": [
+    "4d325805eb1ddb57e153a64391a9c8c2414bef63072572661ac0fe676ef50bf3",
+    [
+      "735f619407dff8077cb2c7a8ca34e0da669faba03d0f1e810276f6eed4298617"
+    ]
+  ],
+  "tests/test_stage66d_voice_conditions_markdown.py": [
+    "a871cc7e45fbf0a081ee27f6631bf7cf5bfc7fb131b6d9ea48c9b741c4f76a76",
+    [
+      "2827414df4abf7de23e3fd3cce724f0518f01c0504b6440ee2b1ba47ca7b2889"
+    ]
+  ],
+  "src/jarvisai/ui/animations/background.py": [
+    "fd58d4f9e7fc0af9587e49fd7233ba83164313670d43dfc9fed929561ca5eef3",
+    [
+      "0bc51d368e1754475890acc3660d1987201356b361099a4b5c7608b5c65ed47a"
+    ]
+  ],
+  "src/jarvisai/ui/pages/home.py": [
+    "8257c949e423bf8b1506df5f15ede1b8a4782c750822f6c00f5f161caa2ad4ec",
+    [
+      "a480a8a0b3d057ad03550f88999586be4650a9885ae24c8d6ec21f905fc357e9"
+    ]
+  ],
+  "src/jarvisai/ui/pages/jarvis_chat_page.py": [
+    "e62ef2015442cc4ca1f3f3025c9b7c5c3e907a2f74cc6ca513a25762a4b5d42e",
+    [
+      "137a8742ccfe3cd4a322f8eb67487c552c079b0ebfd0e3425d68bebf4777dd5f"
+    ]
+  ],
+  "src/jarvisai/ui/pages/settings_page.py": [
+    "f65068f20330d83d41bd535373688ca6873c70481ad348aacb9bd4f03ffc4c58",
+    [
+      "32d4a9fdfb2c3e885e91a448b02f6b9baf3e146fb450ca0fc532bd699efb003b"
+    ]
+  ],
+  "src/jarvisai/ui/pages/subscription_page.py": [
+    "067c81e64f39132db076f4bdd9fa89e7dc6cb122ab734d28071a714f0bcb6f41",
+    [
+      "69d64df223e736ca9e7c70ae8fe64ba9844811dc3d9706078366847811b3689e"
+    ]
+  ],
+  "src/jarvisai/ui/widgets.py": [
+    "eff4b9eb2b07c044f7f3002142d34e9921f45750b13a0dd6daec4911962f6b08",
+    [
+      "9b66b1aa9ce6336030747175b5d282d83573fd4b7edf85695917c27b45302bb3"
+    ]
+  ],
+  "tests/test_ui_smoke.py": [
+    "2e1ebc5ea118172eddfc2ad6a2b6807e415f4bac057990f1f356b6070f5cd7cf",
+    [
+      "c16885106132c76e83141e01aa76f2aa183cbd24d264305c3e994689ca9f1d90"
+    ]
+  ]
+}''')
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def replace_file(source: Path, target: Path) -> None:
+    fd, name = tempfile.mkstemp(prefix=".rc34-", dir=target.parent)
+    os.close(fd)
+    temporary = Path(name)
+    try:
+        shutil.copy2(source, temporary)
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def install(bundle: Path, project: Path) -> Path | None:
+    targets = []
+    for name, (release, previous) in FILES.items():
+        source, target = bundle / name, project / name
+        if not source.is_file() or sha256(source) != release:
+            raise ValueError(f"Повреждён файл обновления: {source}")
+        if not target.is_file():
+            raise ValueError(f"Не найден файл проекта: {target}. Укажи папку установленного JarvisAI.")
+        actual = sha256(target)
+        if actual == release:
+            continue
+        if actual not in previous:
+            raise ValueError(f"Обнаружена другая версия или правка: {target}. Изменения не внесены.")
+        targets.append(name)
+    if not targets:
+        return None
+
+    backup = project / "backups" / f"rc34-{uuid4().hex[:8]}"
+    for name in targets:
+        saved = backup / name
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(project / name, saved)
+
+    applied = []
+    try:
+        for name in targets:
+            if sha256(project / name) != sha256(backup / name):
+                raise ValueError(f"Файл изменился во время обновления: {project / name}")
+            replace_file(bundle / name, project / name)
+            applied.append(name)
+            if sha256(project / name) != FILES[name][0]:
+                raise ValueError(f"Не совпала контрольная сумма: {project / name}")
+    except (OSError, ValueError):
+        for name in reversed(applied):
+            replace_file(backup / name, project / name)
+        raise
+    return backup
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path, help="Папка установленного JarvisAI")
+    args = parser.parse_args()
+    project = args.project.resolve()
+    try:
+        backup = install(Path(__file__).resolve().parents[1], project)
+    except (OSError, ValueError) as exc:
+        print(exc)
+        return 1
+    print(f"RC34 установлен: {project}")
+    if backup:
+        print(f"Резервная копия: {backup}")
+    print(f"Запуск: {project / 'scripts' / 'run.ps1'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

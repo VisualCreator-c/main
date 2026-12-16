@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8
+ruff>=0.5
+mypy>=1.10
+pyinstaller>=6.6
+scikit-learn>=1.4     # только обучение классификатора намерений (в сборку не входит)

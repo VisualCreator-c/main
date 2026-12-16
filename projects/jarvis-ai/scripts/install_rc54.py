@@ -1,0 +1,174 @@
+"""Обновление исходного проекта JarvisAI с RC53 до RC54."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+from uuid import uuid4
+
+
+FILES = json.loads(r'''{
+  "src/jarvisai/__init__.py": [
+    "b6b85a330ca99511ed9739c7dd881c2cab01a12db78767ba7d0779e88c0f135f",
+    [
+      "662ace1b7876edbe7fc7230043ca4b61a483d2b020a86860fe114d99b3f01f4e"
+    ]
+  ],
+  "src/jarvisai/agent/core.py": [
+    "6e9bf64d360198b14f9e320db19297ef97fc46e59f656c1724bbe6fc7b31858e",
+    [
+      "02094555373966a0fc456a83d30c2a7afacf68b3100c4d9ca69439e644a39fc1"
+    ]
+  ],
+  "src/jarvisai/agent/nlu/slots.py": [
+    "dddb5cf3385feccb337c123fef4c94cad8dc9ecee29c1edf002b23c969fbdbc6",
+    [
+      "04eb1be0608a6a5fb71d0b13fe012c1943e6f7247e9cad4655567087196c8fd5"
+    ]
+  ],
+  "src/jarvisai/agent/responder.py": [
+    "cd2dbd73f8e2e3053540f5a0c1057f17dc6278f8cda878cc0869df48dd36507c",
+    [
+      "1ab67ba0c177865b4989a3d8287d5068516836aec9b97e36f9d290dfaa7f8edc"
+    ]
+  ],
+  "src/jarvisai/agent/site_task.py": [
+    "6670f473767ac71f3f86a800b2ff138ed5f7f2c7f03fa94c3ee30aebe1a728c5",
+    [
+      null
+    ]
+  ],
+  "src/jarvisai/app.py": [
+    "348d1e40c5a0bf121e70fa4f72ea7cad6743846513de8731d39bc83bddf4710c",
+    [
+      "6dcb00c0abd816e4831dd6e769829afb82ae53d26e6fb6b1711decaa8ea28e14"
+    ]
+  ],
+  "src/jarvisai/tools/builtin.py": [
+    "a13dbeff7690417964218642ffedb14698cc9716cd5d1c791918ec47123c6a51",
+    [
+      "c7c41447bb2a131b66ff855a9c84f78836061248d83baa4c112a14763a52278e"
+    ]
+  ],
+  "src/jarvisai/tools/catalog.py": [
+    "a9853a53512862094a335b32068e744fff38dd204030fa37378e84bfbdf7405c",
+    [
+      "60880f8ecd75c6705cde71b956027cd3b87c693412dad05ca95fe116700f2b5d"
+    ]
+  ],
+  "src/jarvisai/ui_automation/site_task.py": [
+    "8f176dcd3db7a58ea2593de4f7a6b5b04b9e33bed5e8a08ce9d782c2cf9d963a",
+    [
+      null
+    ]
+  ],
+  "src/jarvisai/ui_automation/windows.py": [
+    "f7152f3a38e8875b6805fb2f0fc5132cb7e4d30abb8e464e2ea15def5b272c73",
+    [
+      "15323ddca130783d463c8fbb80103fa993f20f6e8354a3756ad803e773d74286"
+    ]
+  ],
+  "tests/test_site_task.py": [
+    "943614131207ea08e68d101fdacaee862016d13f9eba265eb2fb991808932b47",
+    [
+      null
+    ]
+  ],
+  "tests/test_tool_catalog.py": [
+    "f36b39ba505a5db632ff7f5bdee2ade68e7941d77699b5210bc2ce73c2eb3af7",
+    [
+      "ee65bce8c366c978cf309b8c6d18ef779347a004239fa4073efce61d0a7c6623"
+    ]
+  ]
+}''')
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def replace_file(source: Path, target: Path) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=".rc54-", dir=target.parent)
+    os.close(fd)
+    temporary = Path(name)
+    try:
+        shutil.copy2(source, temporary)
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def existing_digest(path: Path) -> str | None:
+    if path.is_file():
+        return sha256(path)
+    if path.exists() or path.is_symlink():
+        raise ValueError(f"Ожидался файл: {path}")
+    return None
+
+
+def install(bundle: Path, project: Path) -> Path | None:
+    targets = []
+    for name, (release, previous) in FILES.items():
+        source, target = bundle / name, project / name
+        if not source.is_file() or sha256(source) != release:
+            raise ValueError(f"Повреждён файл обновления: {source}")
+        actual = existing_digest(target)
+        if actual == release:
+            continue
+        if actual not in previous:
+            raise ValueError(f"Обнаружена другая версия или правка: {target}. Изменения не внесены.")
+        targets.append((name, actual))
+    if not targets:
+        return None
+
+    backup = project / "backups" / f"rc54-{uuid4().hex[:8]}"
+    for name, actual in targets:
+        if actual is None:
+            continue
+        saved = backup / name
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(project / name, saved)
+
+    applied = []
+    try:
+        for name, actual in targets:
+            if existing_digest(project / name) != actual:
+                raise ValueError(f"Файл изменился во время обновления: {project / name}")
+            replace_file(bundle / name, project / name)
+            applied.append((name, actual))
+            if sha256(project / name) != FILES[name][0]:
+                raise ValueError(f"Не совпала контрольная сумма: {project / name}")
+    except (OSError, ValueError):
+        for name, actual in reversed(applied):
+            if actual is None:
+                (project / name).unlink()
+            else:
+                replace_file(backup / name, project / name)
+        raise
+    return backup
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path, help="Папка установленного JarvisAI")
+    args = parser.parse_args()
+    project = args.project.resolve()
+    try:
+        backup = install(Path(__file__).resolve().parents[1], project)
+    except (OSError, ValueError) as exc:
+        print(exc)
+        return 1
+    print(f"RC54 установлен: {project}")
+    if backup:
+        print(f"Резервная копия: {backup}")
+    print(f"Запуск: {project / 'scripts' / 'run.ps1'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

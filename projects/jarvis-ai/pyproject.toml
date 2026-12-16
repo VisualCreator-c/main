@@ -1,0 +1,13 @@
+[project]
+name = "jarvisai"
+version = "0.1.0.dev0"
+description = "Локальный голосовой ИИ-ассистент для Windows"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]

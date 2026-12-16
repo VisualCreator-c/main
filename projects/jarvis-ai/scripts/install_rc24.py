@@ -1,0 +1,202 @@
+"""Apply the RC24 workflow update to an RC18–RC23 source installation."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+from uuid import uuid4
+
+
+FILES = json.loads(r'''{
+  "src/jarvisai/__init__.py": [
+    "9157088701a6bda0789d4e309379d41e26b7dd25731b1487631da3ef16fcb02c",
+    [
+      "36e04e7216a955c13ed5f7afd4cd25311a05f3721e957b38ed3129f6dec0abcb",
+      "3f2e5aa3ea6b7865e96c67375761b39519376f3212a4bbdbeabf0af26ac172fe",
+      "c48107466db6684294b88c2be3cc27cd37d0533daee441bd4ca7235067cd9d15",
+      "e1973f0e5ee4f2d960a1c3caaf91e844fe5647d30e7f4c1d033ea7b1abdf6613"
+    ]
+  ],
+  "src/jarvisai/agent/nlu/slots.py": [
+    "04eb1be0608a6a5fb71d0b13fe012c1943e6f7247e9cad4655567087196c8fd5",
+    [
+      "677a353824e0990cad8d84a5167cf2ea62aef5b6d0761134bf2ccac8c9c2bd7d"
+    ]
+  ],
+  "src/jarvisai/app.py": [
+    "cb8e50aef9d96962eafc22da37fbb8921e812de733317c7f784de8d067062591",
+    [
+      "01f5a3258a1f20486a00ecdc3a948c255601e2134de1ce4edd5e6cb9348288a7",
+      "2d7e197d588771055eb093d809b0e29cb61847f1f50599f4620a1dfa1bf359b1",
+      "9d573744847c8011c2d8282683675b27f9e7301aed1f4f38286ca3d553b49996",
+      "b47883b926ddb9fe1eea915dd653aa97b38495f450df60afcb3948c9a2a40699",
+      "e3d9cf8f2bd466bea90862b7828454d8704f536a902c3cd4264ff24977db72df"
+    ]
+  ],
+  "src/jarvisai/core/types.py": [
+    "cae9ab52ae7ffbc4acef4a3ddee9589fdf8c041a78d57982f3c040735f1da944",
+    [
+      "bfde5cdca50c1d4c1d62f4e3686cee772bacd9c4b46e04a462662495e42c6be8",
+      "ddc80cabadaeca27ffe3ef56e5cb5aee49ace7ab32bce09a4783c51a2f88cb32"
+    ]
+  ],
+  "src/jarvisai/tools/builtin.py": [
+    "f6de0af541a875482b74e3ff2a82819ed75f75df31a83df737a5c7f6dee8acf4",
+    [
+      "57399002667911622facb187a7b99879d221498727403bc7c2487217d325099e",
+      "592fd5cc82d5c7fee2d9c32d141a2f40478f513b849871796f096c82482b445d",
+      "6a52d69856eb5e839864eed3c2fb962e26909706a679d0e8525a213c1f4f659b",
+      "aba0c18daed16d59249ab41225aea954b984adf5d374f29aecc4304aaeafbcfb",
+      "b1720a76b35439c7e1525f6ab91cd0e74a9bf95192d8b27cd633aa89fe5bd41c",
+      "f1f0a9859d00eed87167a23793d4310b83869b0d2340e530119f0a49ae66a08b"
+    ]
+  ],
+  "src/jarvisai/tools/catalog.py": [
+    "652c75d4702f82023ffd0aaf329d216fb7bc6d128160e0ee81a0b203fa101321",
+    [
+      "606ab6f5a4c24dbbf2031cae2a2500dffd516bcd859926c7e4688067f6b5b462",
+      "8158c7b129c725481ceabf111907293fd570e00cffa598265f7129014cd6e078"
+    ]
+  ],
+  "src/jarvisai/ui/pages/macros_page.py": [
+    "5830004554c74576a1132687d06a951c57b8474809bedae4b3dac167b8342e23",
+    [
+      "24f1a01407a46d0c1386121db28b7607f2db5e4b07f3d2249d1b99fad22efaf0"
+    ]
+  ],
+  "src/jarvisai/ui_automation/integrations.py": [
+    "9118ca52cf5fe1781558d595b5f68e36d329dd41b4e7a008fca017cf9ad823b0",
+    [
+      "306a8b2638d92494ea596fabb832b08769c232b9df5f971a7ceb076aad9fd87f",
+      "d58a200656c957dd032c8e6e18b57df7070189eb1f1be5d94c89886cac69b42b"
+    ]
+  ],
+  "src/jarvisai/ui_automation/windows.py": [
+    "6247a7d9b879503be347267f8764c1d17cff04115445af5d049ed17fbba86db0",
+    [
+      "0530326fc8e670ae262877e06fc7fbf60ec2202c3aa1e8eb60c119113d5f2bd2",
+      "0d621e4af9faad6f12bfc7595b1219b8aed6a1f433b0a641c15cbe016831b28a",
+      "38b02a4a272e9e23c7e7a4824ffe44eced2bf44d1ad66c7743083041ad60e9a7",
+      "bc6835175fcc109ab2250c7e1106c34205076c303c144c4ea0d428305c1150a8",
+      "c92bb7a3f73c8b5a2ed8b9e7aca7128a4f5d041433fa1c06bf967bae4924d1d9"
+    ]
+  ],
+  "src/jarvisai/winctl/api.py": [
+    "f82f86aff566b7ea8ca94995812e6bb6a128d8e9f73a93afedc2d78e90aae5f2",
+    [
+      "bf8a852faed2c025ecde4c3df89cdd4794e5e858b8ad76b6a958bcac2fb1a19e"
+    ]
+  ],
+  "src/jarvisai/winctl/manager.py": [
+    "27149d6c5c5606413fdd344ad5bfd4f73d6d33245eb12e3fa6ca0bc4b6afd742",
+    [
+      "0631fdca44c2d946dc8c431c36db7593cbae37e6f87f9f920a7b7580326d592a",
+      "ccf71a5c6cb185b3c3e4caabddb30083c495587a8d16a65a7ce058f047a097cd",
+      "e17853fb295611927b429040eb8a433be3295bc38c2cbb52e05d18e2ce5089f9"
+    ]
+  ],
+  "src/jarvisai/workflows/conditions.py": [
+    "6306e23a4e5c37c45719425b7497b5dd0603351fe3ee152f08e75c5c5f952bfc",
+    [
+      "d73120c167501071d2919b4faf1ea00c1b6b4d9ae0de26e05305a31914c4e91e"
+    ]
+  ],
+  "src/jarvisai/workflows/limits.py": [
+    "301d85c3cb7c3a30facc76d6bc6b1cc81ae979ae50fca6a18d42814c5d3f9f4c",
+    [
+      "6eb1a268b6b139b4218505fe17de8be00b3ff144b45e1c64358ca66ac27404c1"
+    ]
+  ],
+  "src/jarvisai/workflows/service.py": [
+    "e7afbd20d7e5c66724ba6dd5fd99996e6c526e85424505c0c4984e847e11d6fa",
+    [
+      "91302a4f52c5ffa0e67dc69f5cc06931376c6bc54747c546b0d75e5e59a9458e",
+      "ee25ddee943da6f254c3d9236f5b11145cc05ff7d105567b82f0be60558c695a"
+    ]
+  ],
+  "src/jarvisai/workflows/store.py": [
+    "11bf79ba43f43ed4c64e61a970256ad4b7323ee373d9b358e4f99918783627b5",
+    [
+      "38a514ee3bf5a0688df15ed6fc2ee56198c56f18d5797ba9e01cfe8f7774b822"
+    ]
+  ]
+}''')
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def replace_file(source: Path, target: Path) -> None:
+    fd, name = tempfile.mkstemp(prefix=".rc24-", dir=target.parent)
+    os.close(fd)
+    temporary = Path(name)
+    try:
+        shutil.copy2(source, temporary)
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def install(bundle: Path, project: Path) -> Path | None:
+    targets = []
+    for name, (release, previous) in FILES.items():
+        source, target = bundle / name, project / name
+        if not source.is_file() or sha256(source) != release:
+            raise ValueError(f"Повреждён файл обновления: {source}")
+        if not target.is_file():
+            raise ValueError(f"Не найден файл проекта: {target}. Укажи папку установленного JarvisAI.")
+        actual = sha256(target)
+        if actual == release:
+            continue
+        if actual not in previous:
+            raise ValueError(f"Обнаружена другая версия или правка: {target}. Изменения не внесены.")
+        targets.append(name)
+    if not targets:
+        return None
+
+    backup = project / "backups" / f"rc24-{uuid4().hex[:8]}"
+    for name in targets:
+        saved = backup / name
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(project / name, saved)
+
+    applied = []
+    try:
+        for name in targets:
+            if sha256(project / name) != sha256(backup / name):
+                raise ValueError(f"Файл изменился во время обновления: {project / name}")
+            replace_file(bundle / name, project / name)
+            applied.append(name)
+            if sha256(project / name) != FILES[name][0]:
+                raise ValueError(f"Не совпала контрольная сумма: {project / name}")
+    except (OSError, ValueError):
+        for name in reversed(applied):
+            replace_file(backup / name, project / name)
+        raise
+    return backup
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path, help="Папка установленного JarvisAI")
+    args = parser.parse_args()
+    project = args.project.resolve()
+    try:
+        backup = install(Path(__file__).resolve().parents[1], project)
+    except (OSError, ValueError) as exc:
+        print(exc)
+        return 1
+    print(f"RC24 установлен: {project}")
+    if backup:
+        print(f"Резервная копия: {backup}")
+    print(f"Запуск: {project / 'scripts' / 'run.ps1'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,15 @@
+# Рантайм (Windows 10/11 x64, Python 3.11). Версии зафиксируем после первой сборки на Windows.
+PySide6-Essentials>=6.6,<7      # GUI без лишних модулей Qt (меньше размер)
+numpy>=1.26                      # аудио, инференс классификатора намерений
+psutil>=5.9                      # CPU/RAM, процессы
+sounddevice>=0.4.6               # захват/воспроизведение звука (PortAudio в колесе)
+vosk>=0.3.45                     # локальное распознавание речи + grammar wake-word
+rapidfuzz>=3.5                   # нечёткое сопоставление названий приложений/файлов
+send2trash>=1.8                  # удаление только в корзину
+mss>=9.0                         # скриншоты без Pillow
+pywin32>=306; sys_platform == "win32"
+comtypes>=1.2; sys_platform == "win32"
+pycaw>=20230407; sys_platform == "win32"   # громкость
+uiautomation>=2.0; sys_platform == "win32" # UI Automation
+nvidia-ml-py>=12; sys_platform == "win32"  # необязательно: загрузка GPU NVIDIA
+cryptography>=42                 # проверка подписей лицензий (Ed25519)

@@ -1,0 +1,2 @@
+Модели семейства Gemma пользователь загружает отдельно. Условия Google Gemma:
+https://ai.google.dev/gemma/terms

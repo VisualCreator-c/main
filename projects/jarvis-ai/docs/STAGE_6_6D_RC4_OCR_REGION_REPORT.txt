@@ -1,0 +1,55 @@
+JarvisAI Stage 6.6D OCR Region Fallback RC4
+=============================================
+
+Target: existing C:\JarvisAI installation based on RC2 or RC3.
+No UI redesign, subscription changes, local LLM downloads or account changes.
+
+Why:
+- In the supplied screenshot Happ shows CONNECTED, but generic OCR over the
+  whole custom-drawn window returned a similar word (near_miss).
+- On the same screenshot, Tesseract recognizes CONNECTED when reading the
+  right half of the application window. Full-window OCR can lose tiny labels
+  amidst dense lists and unrelated text.
+- Pytest incorrectly ran the imported module named `setup_module` as a test
+  setup hook, producing 32 errors. The test import is renamed.
+
+Fix:
+- After ordinary OCR of up to two separate window captures, if no reliable
+  status was found, try overlapping halves of the same captured window.
+- No fixed coordinates, no saved or transmitted screenshots, no blind clicks.
+- Conflicting positive and opposite evidence is still UNKNOWN, not TRUE.
+- Crops never establish absence, preserving the tri-state safety guarantees.
+- Test suite import renamed; additional regression tests added.
+
+How to install (Windows PowerShell; CLOSE JarvisAI first):
+
+  $zip = "$env:USERPROFILE\Downloads\JarvisAI_6_6D_Happ_OCR_RC4_patch.zip"
+  $patch = Join-Path $env:TEMP "jarvis-rc4-patch"
+  Expand-Archive -LiteralPath $zip -DestinationPath $patch -Force
+  powershell -ExecutionPolicy Bypass -File "$patch\install_RC4.ps1" -ProjectDir "C:\JarvisAI"
+
+The script checks the SHA-256 of your existing OCR module before changing
+anything. If it differs from known RC2/RC3, the script STOPS to avoid losing
+local modifications. It creates timestamped backups under C:\JarvisAI.
+
+Manual test after installation:
+
+  cd C:\JarvisAI
+  $env:PYTHONPATH = "C:\JarvisAI\src"
+  .\.venv\Scripts\python.exe -m jarvisai.vision.ocr_setup --check
+  .\.venv\Scripts\python.exe scripts\ocr_selftest.py --window Happ --text CONNECTED --focus-delay 5
+
+For the OCR test, bring Happ to the foreground during the focus delay.
+Then test the scenario and inspect the result at step 3. Only after step 3
+passes should you bind the unlabeled graphical disconnect button.
+
+Verification in the Linux environment:
+- Focused OCR/installer/button tests: 42 passed, plus 5 subtests passed.
+- Full RC4 checkout suite (run before last extra synthetic crop test was
+  added): 2155 passed, 66 skipped, 1234 subtests passed.
+- Linux tests do NOT establish successful live Windows or Happ automation.
+
+IMPORTANT: User's local C:\JarvisAI has some additional/older tests that
+were absent from the source ZIP. Their unrelated failures (21 in the supplied
+log) are not fixed by this OCR patch. Python 3.15/Windows can additionally
+surface database file-lock issues in tests. Do not interpret those as passed.

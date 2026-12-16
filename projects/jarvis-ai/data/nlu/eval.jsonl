@@ -1,0 +1,173 @@
+{"text": "Открой браузер", "intent": "app.open", "slots": {"app": "browser"}}
+{"text": "запусти мне дискорд пожалуйста", "intent": "app.open", "slots": {"app": "discord"}}
+{"text": "Джарвис открой проводник", "intent": "app.open", "slots": {"app": "explorer"}}
+{"text": "запусти калькулятор", "intent": "app.open", "slots": {"app": "calculator"}}
+{"text": "Open Discord", "intent": "app.open", "slots": {"app": "discord"}}
+{"text": "could you launch Spotify for me", "intent": "app.open", "slots": {"app": "spotify"}}
+{"text": "хочу поиграть запусти steam", "intent": "app.open", "slots": {"app": "steam"}}
+{"text": "включи блокнот", "intent": "app.open", "slots": {"app": "notepad"}}
+{"text": "start notepad", "intent": "app.open", "slots": {"app": "notepad"}}
+{"text": "открой Blender", "intent": "app.open", "slots": {"app": "Blender"}}
+{"text": "запусти диспетчер задач", "intent": "app.open", "slots": {"app": "taskmgr"}}
+{"text": "fire up the calculator", "intent": "app.open", "slots": {"app": "calculator"}}
+{"text": "закрой браузер", "intent": "app.close", "slots": {"app": "browser"}}
+{"text": "Close Chrome", "intent": "app.close", "slots": {"app": "chrome"}}
+{"text": "закрой дискорд", "intent": "app.close", "slots": {"app": "discord"}}
+{"text": "please close the notepad", "intent": "app.close", "slots": {"app": "notepad"}}
+{"text": "закрой эту программу", "intent": "app.close", "slots": {}}
+{"text": "close it", "intent": "app.close", "slots": {}}
+{"text": "найди информацию об этой программе", "intent": "app.info", "slots": {}}
+{"text": "what is this application", "intent": "app.info", "slots": {}}
+{"text": "а что это вообще за программа", "intent": "app.info", "slots": {}}
+{"text": "сверни все окна", "intent": "window.minimize_all", "slots": {}}
+{"text": "покажи рабочий стол", "intent": "window.minimize_all", "slots": {}}
+{"text": "minimize everything", "intent": "window.minimize_all", "slots": {}}
+{"text": "сверни текущее окно", "intent": "window.minimize", "slots": {}}
+{"text": "minimize this window", "intent": "window.minimize", "slots": {}}
+{"text": "сверни это", "intent": "window.minimize", "slots": {}}
+{"text": "разверни текущее окно", "intent": "window.maximize", "slots": {}}
+{"text": "maximize the window", "intent": "window.maximize", "slots": {}}
+{"text": "разверни на весь экран", "intent": "window.maximize", "slots": {}}
+{"text": "восстанови окно", "intent": "window.restore", "slots": {}}
+{"text": "restore the window to normal size", "intent": "window.restore", "slots": {}}
+{"text": "закрой окно", "intent": "window.close", "slots": {}}
+{"text": "close this window", "intent": "window.close", "slots": {}}
+{"text": "переключись на другое окно", "intent": "window.switch", "slots": {}}
+{"text": "switch to another window", "intent": "window.switch", "slots": {}}
+{"text": "переключись на дискорд", "intent": "window.switch", "slots": {"app": "discord"}}
+{"text": "следующее окно", "intent": "window.switch", "slots": {}}
+{"text": "найди в интернете погоду в Москве", "intent": "web.search", "slots": {"query": "погоду в Москве"}}
+{"text": "загугли рецепт блинов", "intent": "web.search", "slots": {"query": "рецепт блинов"}}
+{"text": "search for cheap flights to Paris", "intent": "web.search", "slots": {"query": "cheap flights to Paris"}}
+{"text": "google how to tie a tie", "intent": "web.search", "slots": {"query": "how to tie a tie"}}
+{"text": "поищи информацию про квантовые компьютеры", "intent": "web.search", "slots": {"query": "квантовые компьютеры"}}
+{"text": "найди сколько лет Эйфелевой башне в интернете", "intent": "web.search", "slots": {"query": "сколько лет Эйфелевой башне"}}
+{"text": "look up the capital of Australia", "intent": "web.search", "slots": {"query": "the capital of Australia"}}
+{"text": "найди новости спорта", "intent": "web.search", "slots": {"query": "новости спорта"}}
+{"text": "найди видео по Python", "intent": "web.youtube", "slots": {"query": "Python"}}
+{"text": "search youtube for lofi music", "intent": "web.youtube", "slots": {"query": "lofi music"}}
+{"text": "найди на ютубе обзор айфона", "intent": "web.youtube", "slots": {"query": "обзор айфона"}}
+{"text": "show me videos about cats", "intent": "web.youtube", "slots": {"query": "cats"}}
+{"text": "открой сайт github", "intent": "web.open_site", "slots": {"url": "https://github.com"}}
+{"text": "open youtube", "intent": "web.open_site", "slots": {"url": "https://www.youtube.com"}}
+{"text": "открой ютуб", "intent": "web.open_site", "slots": {"url": "https://www.youtube.com"}}
+{"text": "зайди на сайт habr.com", "intent": "web.open_site", "slots": {"url": "https://habr.com"}}
+{"text": "go to wikipedia", "intent": "web.open_site", "slots": {"url": "https://www.wikipedia.org"}}
+{"text": "открой вконтакте", "intent": "web.open_site", "slots": {"url": "https://vk.com"}}
+{"text": "Создай папку на рабочем столе", "intent": "files.create_folder", "slots": {"location": "desktop"}}
+{"text": "создай папку Отчёты в документах", "intent": "files.create_folder", "slots": {"location": "documents", "name": "Отчёты"}}
+{"text": "make a new folder called Taxes on the desktop", "intent": "files.create_folder", "slots": {"location": "desktop", "name": "Taxes"}}
+{"text": "create a folder", "intent": "files.create_folder", "slots": {}}
+{"text": "создай папку фото", "intent": "files.create_folder", "slots": {"name": "фото"}}
+{"text": "найди файл с названием проект", "intent": "files.find", "slots": {"query": "проект"}}
+{"text": "find the file budget", "intent": "files.find", "slots": {"query": "budget"}}
+{"text": "где у меня лежит файл договор", "intent": "files.find", "slots": {"query": "договор"}}
+{"text": "locate a file named resume", "intent": "files.find", "slots": {"query": "resume"}}
+{"text": "открой папку загрузки", "intent": "files.open_folder", "slots": {"location": "downloads"}}
+{"text": "open my documents folder", "intent": "files.open_folder", "slots": {"location": "documents"}}
+{"text": "покажи что на диске D", "intent": "files.open_folder", "slots": {}}
+{"text": "открой настройки Windows", "intent": "system.open_settings", "slots": {}}
+{"text": "open bluetooth settings", "intent": "system.open_settings", "slots": {"page": "bluetooth"}}
+{"text": "зайди в параметры экрана", "intent": "system.open_settings", "slots": {"page": "display"}}
+{"text": "открой настройки звука", "intent": "system.open_settings", "slots": {"page": "sound"}}
+{"text": "сколько у меня оперативной памяти", "intent": "system.info", "slots": {"what": "ram"}}
+{"text": "what graphics card do I have", "intent": "system.info", "slots": {"what": "gpu"}}
+{"text": "покажи характеристики компьютера", "intent": "system.info", "slots": {}}
+{"text": "how much free disk space", "intent": "system.info", "slots": {"what": "disk"}}
+{"text": "сделай скриншот", "intent": "system.screenshot", "slots": {}}
+{"text": "take a screenshot", "intent": "system.screenshot", "slots": {}}
+{"text": "сделай снимок экрана", "intent": "system.screenshot", "slots": {}}
+{"text": "скрин", "intent": "system.screenshot", "slots": {}}
+{"text": "увеличь громкость", "intent": "volume.up", "slots": {}}
+{"text": "сделай погромче", "intent": "volume.up", "slots": {}}
+{"text": "make it louder", "intent": "volume.up", "slots": {}}
+{"text": "прибавь звук на двадцать", "intent": "volume.up", "slots": {"amount": 20}}
+{"text": "уменьши громкость", "intent": "volume.down", "slots": {}}
+{"text": "потише пожалуйста", "intent": "volume.down", "slots": {}}
+{"text": "lower the volume", "intent": "volume.down", "slots": {}}
+{"text": "убавь на 15", "intent": "volume.down", "slots": {"amount": 15}}
+{"text": "громкость на пятьдесят процентов", "intent": "volume.set", "slots": {"level": 50}}
+{"text": "set volume to 30", "intent": "volume.set", "slots": {"level": 30}}
+{"text": "поставь звук на максимум", "intent": "volume.set", "slots": {"level": 100}}
+{"text": "выключи звук", "intent": "volume.mute", "slots": {}}
+{"text": "mute", "intent": "volume.mute", "slots": {}}
+{"text": "отключи звук", "intent": "volume.mute", "slots": {}}
+{"text": "включи звук", "intent": "volume.unmute", "slots": {}}
+{"text": "unmute the sound", "intent": "volume.unmute", "slots": {}}
+{"text": "напечатай следующий текст", "intent": "keyboard.type", "slots": {}}
+{"text": "напечатай привет как дела", "intent": "keyboard.type", "slots": {"text": "привет как дела"}}
+{"text": "type hello world", "intent": "keyboard.type", "slots": {"text": "hello world"}}
+{"text": "набери завтра созвон в два", "intent": "keyboard.type", "slots": {"text": "завтра созвон в два"}}
+{"text": "нажми энтер", "intent": "keyboard.press", "slots": {"keys": ["enter"]}}
+{"text": "press ctrl c", "intent": "keyboard.press", "slots": {"keys": ["ctrl", "c"]}}
+{"text": "нажми альт таб", "intent": "keyboard.press", "slots": {"keys": ["alt", "tab"]}}
+{"text": "нажми контрол си", "intent": "keyboard.press", "slots": {"keys": ["ctrl", "c"]}}
+{"text": "кликни", "intent": "mouse.click", "slots": {}}
+{"text": "right click", "intent": "mouse.click", "slots": {"button": "right"}}
+{"text": "двойной клик", "intent": "mouse.click", "slots": {"double": true}}
+{"text": "прокрути вниз", "intent": "mouse.scroll", "slots": {"direction": "down"}}
+{"text": "scroll up", "intent": "mouse.scroll", "slots": {"direction": "up"}}
+{"text": "пролистай страницу вверх", "intent": "mouse.scroll", "slots": {"direction": "up"}}
+{"text": "выключи компьютер", "intent": "power.shutdown", "slots": {}}
+{"text": "shut down the pc", "intent": "power.shutdown", "slots": {}}
+{"text": "перезагрузи компьютер", "intent": "power.restart", "slots": {}}
+{"text": "restart my computer", "intent": "power.restart", "slots": {}}
+{"text": "отправь в спящий режим", "intent": "power.sleep", "slots": {}}
+{"text": "put the laptop to sleep", "intent": "power.sleep", "slots": {}}
+{"text": "заблокируй компьютер", "intent": "power.lock", "slots": {}}
+{"text": "lock the screen", "intent": "power.lock", "slots": {}}
+{"text": "заверши текущую задачу", "intent": "task.end", "slots": {}}
+{"text": "end the current task", "intent": "task.end", "slots": {}}
+{"text": "да", "intent": "meta.confirm_yes", "slots": {}}
+{"text": "yes", "intent": "meta.confirm_yes", "slots": {}}
+{"text": "да делай", "intent": "meta.confirm_yes", "slots": {}}
+{"text": "yeah go ahead", "intent": "meta.confirm_yes", "slots": {}}
+{"text": "нет", "intent": "meta.confirm_no", "slots": {}}
+{"text": "no", "intent": "meta.confirm_no", "slots": {}}
+{"text": "нет не надо", "intent": "meta.confirm_no", "slots": {}}
+{"text": "отмена", "intent": "meta.cancel", "slots": {}}
+{"text": "стоп", "intent": "meta.cancel", "slots": {}}
+{"text": "cancel that", "intent": "meta.cancel", "slots": {}}
+{"text": "повтори", "intent": "meta.repeat", "slots": {}}
+{"text": "do that again", "intent": "meta.repeat", "slots": {}}
+{"text": "что ты умеешь", "intent": "meta.help", "slots": {}}
+{"text": "what can you do", "intent": "meta.help", "slots": {}}
+{"text": "привет", "intent": "meta.greet", "slots": {}}
+{"text": "hello jarvis", "intent": "meta.greet", "slots": {}}
+{"text": "расскажи что-нибудь интересное про космос", "intent": "chat.other", "slots": {}}
+{"text": "what's your favorite color", "intent": "chat.other", "slots": {}}
+{"text": "напиши мне письмо начальнику", "intent": "chat.other", "slots": {}}
+{"text": "давай обсудим политику", "intent": "chat.other", "slots": {}}
+{"text": "why do cats purr", "intent": "chat.other", "slots": {}}
+{"text": "объясни что такое блокчейн", "intent": "chat.other", "slots": {}}
+{"text": "Open the browser.", "intent": "app.open", "slots": {"app": "browser"}}
+{"text": "open browser", "intent": "app.open", "slots": {"app": "browser"}}
+{"text": "open my browser", "intent": "app.open", "slots": {"app": "browser"}}
+{"text": "jarvis open the browser", "intent": "app.open", "slots": {"app": "browser"}}
+{"text": "Launch Discord.", "intent": "app.open", "slots": {"app": "discord"}}
+{"text": "open discord", "intent": "app.open", "slots": {"app": "discord"}}
+{"text": "открой дискорд", "intent": "app.open", "slots": {"app": "discord"}}
+{"text": "Search the web for Python.", "intent": "web.search", "slots": {"query": "Python"}}
+{"text": "search the internet for funny cats", "intent": "web.search", "slots": {"query": "funny cats"}}
+{"text": "search for python tutorials", "intent": "web.search", "slots": {"query": "python tutorials"}}
+{"text": "найди в интернете информацию о питоне", "intent": "web.search", "slots": {"query": "питоне"}}
+{"text": "найди в интернете информацию о Python.", "intent": "web.search", "slots": {"query": "Python"}}
+{"text": "Minimize all windows.", "intent": "window.minimize_all", "slots": {}}
+{"text": "сверни все окна", "intent": "window.minimize_all", "slots": {}}
+{"text": "Increase the volume.", "intent": "volume.up", "slots": {}}
+{"text": "увеличь громкость", "intent": "volume.up", "slots": {}}
+{"text": "Create a folder on my desktop.", "intent": "files.create_folder", "slots": {"location": "desktop"}}
+{"text": "создай папку на рабочем столе", "intent": "files.create_folder", "slots": {"location": "desktop"}}
+{"text": "Open Discord and then switch to the browser.", "intent": "app.open", "slots": {"app": "discord"}}
+{"text": "открой браузер", "intent": "app.open", "slots": {"app": "browser"}}
+{"text": "поставь таймер на 5 минут", "intent": "system.set_timer", "slots": {"seconds": 300, "name_filter": ""}, "route": "local"}
+{"text": "таймер на 1 час 30 минут", "intent": "system.set_timer", "slots": {"seconds": 5400, "name_filter": ""}, "route": "local"}
+{"text": "set a timer for 10 minutes named tea", "intent": "system.set_timer", "slots": {"seconds": 600, "name_filter": "tea"}, "route": "local"}
+{"text": "таймер 20 секунд", "intent": "system.set_timer", "slots": {"seconds": 20, "name_filter": ""}, "route": "local"}
+{"text": "отмени таймер", "intent": "system.cancel_timer", "slots": {"name_filter": ""}, "route": "local"}
+{"text": "cancel the timer", "intent": "system.cancel_timer", "slots": {"name_filter": ""}, "route": "local"}
+{"text": "сколько осталось на таймере", "intent": "system.timer_status", "slots": {"name_filter": ""}, "route": "local"}
+{"text": "что в буфере обмена", "intent": "system.get_clipboard", "slots": {}, "route": "local"}
+{"text": "what's in the clipboard", "intent": "system.get_clipboard", "slots": {}, "route": "local"}
+{"text": "скопируй в буфер Привет, мир", "intent": "system.set_clipboard", "slots": {"text": "Привет, мир"}, "route": "local"}
+{"text": "прочитай файл \"C:\\Users\\Example\\notes.txt\"", "intent": "files.read_file", "slots": {"path": "C:\\Users\\Example\\notes.txt"}, "route": "local"}

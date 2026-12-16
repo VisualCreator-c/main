@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-build/
+dist/
+/build/
+*.spec.bak
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# модели скачиваются пользователем и не хранятся в репозитории
+*.gguf
+*.onnx
+/models/vosk/
+
+# приватные ключи подписи лицензий (в т.ч. development) НИКОГДА не хранятся в проекте
+*.private.pem
+*.private.key
+/dev_signing_keys/
+/.dev-signing-keys/
+# артефакты сборки/выдачи
+/artifacts/
