@@ -2,7 +2,7 @@
 
 Выберите один из пяти горных районов и проложите свой маршрут на лыжах, сноуборде или снегоходе. На «Снежном плато» можно отрабатывать трюки без падений.
 
-**[Скачать игру для Windows x64 · 70 МБ](https://github.com/VisualCreator-c/main/raw/refs/heads/main/downloads/DescentLine-2.3-Windows.zip)** · [Управление и режимы](Управление%202.3.md) · [Все проекты](../../README.md)
+**[Скачать игру для Windows x64 · 70 МБ](https://github.com/VisualCreator-c/main/raw/refs/heads/main/%D0%9C%D0%BE%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C%D1%8E/line-of-descent/downloads/DescentLine-2.3-Windows.zip)** · [Управление и режимы](Управление%202.3.md) · [Все проекты](../../README.md)
 
 Распакуйте архив целиком и запустите `DescentLine.exe`. Для первой поездки выберите **Выбрать гору → Снежное плато → Сноуборд с вершины**. Клавиша **R** возвращает на старт.
 

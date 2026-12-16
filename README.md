@@ -2,11 +2,11 @@
 
 # VisualCreator-c
 
-**Игры и приложения для Windows**
+[**Мои проекты**](Мои%20проекты/)　 /　 [**Мои проекты сделанные с нейросетью**](Мои%20проекты%20сделанные%20с%20нейросетью/)
 
-[Скачать «Линию спуска»](https://github.com/VisualCreator-c/main/raw/refs/heads/main/downloads/DescentLine-2.3-Windows.zip)　 ·　 [Попробовать JarvisAI](#jarvisai)　 ·　 [Другие проекты](#другие-проекты)
+[Скачать «Линию спуска»](https://github.com/VisualCreator-c/main/raw/refs/heads/main/%D0%9C%D0%BE%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C%D1%8E/line-of-descent/downloads/DescentLine-2.3-Windows.zip)　 ·　 [Попробовать JarvisAI](#jarvisai)　 ·　 [Другие проекты](#другие-проекты)
 
-[![Эверест в «Линии спуска»](projects/line-of-descent/screenshots/Эверест.png)](projects/line-of-descent/)
+[![Эверест в «Линии спуска»](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/screenshots/Эверест.png)](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/)
 
 </div>
 
@@ -18,18 +18,18 @@
 
 | Снежное плато | За рулём снегохода |
 | :--- | :--- |
-| ![Прыжок с трамплина](projects/line-of-descent/screenshots/parkJump.png) | ![Камера снегохода](projects/line-of-descent/screenshots/driver.png) |
+| ![Прыжок с трамплина](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/screenshots/parkJump.png) | ![Камера снегохода](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/screenshots/driver.png) |
 | Отрабатывайте трюки без падений. Нажмите **R**, чтобы сразу повторить спуск. | Переключайте передачи клавишами **Q** и **T**. Нажмите **F**, чтобы сменить вид. |
 
 ### Первый спуск
 
-1. **[Скачайте игру для Windows x64 · ZIP, 70 МБ](https://github.com/VisualCreator-c/main/raw/refs/heads/main/downloads/DescentLine-2.3-Windows.zip)** и распакуйте архив целиком.
+1. **[Скачайте игру для Windows x64 · ZIP, 70 МБ](https://github.com/VisualCreator-c/main/raw/refs/heads/main/%D0%9C%D0%BE%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D1%81%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C%D1%8E/line-of-descent/downloads/DescentLine-2.3-Windows.zip)** и распакуйте архив целиком.
 2. Запустите `DescentLine-2.3\DescentLine.exe`. Unity устанавливать не нужно.
 3. Выберите **Снежное плато → Сноуборд с вершины**. Нажмите **W**, чтобы отпустить тормоз. Доску разгонит склон.
 
 **A / D** — поворот　 ·　 **S** — тормоз　 ·　 **Пробел** — прыжок　 ·　 **M** — карта
 
-[Полное управление](projects/line-of-descent/Управление%202.3.md) · [Сборка и SHA-256](projects/line-of-descent/) · [Рельеф и пещеры](projects/line-of-descent/Tools/world.md) · [Звуки](projects/line-of-descent/Tools/sound-credits.md)
+[Полное управление](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/Управление%202.3.md) · [Сборка и SHA-256](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/) · [Рельеф и пещеры](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/Tools/world.md) · [Звуки](Мои%20проекты%20сделанные%20с%20нейросетью/line-of-descent/Tools/sound-credits.md)
 
 ---
 
@@ -50,21 +50,22 @@
 В деморежиме кнопка микрофона переключает состояния сферы. Откройте PowerShell в корне локальной копии репозитория и выполните команды.
 
 ```powershell
-cd projects\jarvis-ai
+cd 'Мои проекты сделанные с нейросетью\jarvis-ai'
 .\scripts\dev_setup.ps1
 .\scripts\run.ps1 -Demo
 ```
 
 Для обычного запуска выполните `.\scripts\run.ps1` без параметра `-Demo`.
 
-[Настройка](projects/jarvis-ai/) · [Обновление до RC75](projects/jarvis-ai/RC75_REPORT.md) · [Сборка EXE](projects/jarvis-ai/RC73_REPORT.md) · [Архитектура](projects/jarvis-ai/ARCHITECTURE.md) · [Лицензии](projects/jarvis-ai/THIRD_PARTY_LICENSES.md)
+[Настройка](Мои%20проекты%20сделанные%20с%20нейросетью/jarvis-ai/) · [Обновление до RC75](Мои%20проекты%20сделанные%20с%20нейросетью/jarvis-ai/RC75_REPORT.md) · [Сборка EXE](Мои%20проекты%20сделанные%20с%20нейросетью/jarvis-ai/RC73_REPORT.md) · [Архитектура](Мои%20проекты%20сделанные%20с%20нейросетью/jarvis-ai/ARCHITECTURE.md) · [Лицензии](Мои%20проекты%20сделанные%20с%20нейросетью/jarvis-ai/THIRD_PARTY_LICENSES.md)
 
 ---
 
 ## Другие проекты
 
+[MySite](Мои%20проекты/MySite/) — мой учебный сайт на HTML5 и CSS. Остальные проекты созданы с помощью нейросети.
+
 | Проект | Описание | Технологии |
 | --- | --- | --- |
-| [Новогодний канун](projects/novogodniy-kanun/) | Зимнее оформление рабочего стола Windows | Go |
-| [Арена](projects/arena/Game1.py) | Консольная игра с выбором противника | Python |
-| [MySite](MySite/) | Учебный сайт с формами и страницей резюме | HTML, CSS |
+| [Новогодний канун](Мои%20проекты%20сделанные%20с%20нейросетью/novogodniy-kanun/) | Зимнее оформление рабочего стола Windows | Go |
+| [Арена](Мои%20проекты%20сделанные%20с%20нейросетью/arena/Game1.py) | Консольная игра с выбором противника | Python |

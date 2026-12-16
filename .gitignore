@@ -17,16 +17,16 @@ __pycache__/
 *.log
 
 # Generated files
-/projects/line-of-descent/Unity/[Ll]ibrary/
-/projects/line-of-descent/Unity/[Tt]emp/
-/projects/line-of-descent/Unity/[Ll]ogs/
-/projects/line-of-descent/Unity/[Oo]bj/
-/projects/line-of-descent/Unity/[Bb]uild*/
-/projects/line-of-descent/Unity/UserSettings/
-/projects/line-of-descent/Unity/MemoryCaptures/
-/projects/line-of-descent/Unity/Recordings/
-/projects/line-of-descent/Unity/*.csproj
-/projects/line-of-descent/Unity/*.sln*
-/projects/line-of-descent/Build/
-/projects/line-of-descent/playtest/
-/projects/novogodniy-kanun/build/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/[Ll]ibrary/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/[Tt]emp/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/[Ll]ogs/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/[Oo]bj/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/[Bb]uild*/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/UserSettings/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/MemoryCaptures/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/Recordings/
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/*.csproj
+/Мои проекты сделанные с нейросетью/line-of-descent/Unity/*.sln*
+/Мои проекты сделанные с нейросетью/line-of-descent/Build/
+/Мои проекты сделанные с нейросетью/line-of-descent/playtest/
+/Мои проекты сделанные с нейросетью/novogodniy-kanun/build/
