@@ -128,7 +128,7 @@ class ProCard(QFrame):
 
     def set_opacity(self, opacity: float) -> None:
         self.setStyleSheet(
-            f"#proCard {{ background: {theme.panel_color("Button", theme.panel_alpha(0.7, opacity))};"
+            f"#proCard {{ background: {theme.panel_color('Button', theme.panel_alpha(0.7, opacity))};"
             " border: none; border-radius: 12px; }")
 
     def retranslate(self) -> None:
@@ -199,7 +199,7 @@ class Sidebar(QFrame):
 
     def set_opacity(self, opacity: float) -> None:
         self.setStyleSheet(
-            f"#sidebar {{ background: {theme.panel_color("Window", theme.panel_alpha(0.55, opacity))};"
+            f"#sidebar {{ background: {theme.panel_color('Window', theme.panel_alpha(0.55, opacity))};"
             f" border: 1px solid {theme.css_rgba(theme.CYAN, 0.07 + 0.13 * min(1.0, opacity / 0.6))};"
             f" border-radius: 14px; }}")
         pro = getattr(self, "_pro", None)
