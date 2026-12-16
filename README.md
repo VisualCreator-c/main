@@ -1,34 +1,65 @@
+<div align="center">
+
 # VisualCreator-c
 
-[Линия спуска](#линия-спуска) · [JarvisAI](#jarvisai) · [Другие проекты](#другие-проекты)
+**Игры и приложения для Windows**
+
+[Скачать «Линию спуска»](https://github.com/VisualCreator-c/main/raw/refs/heads/main/downloads/DescentLine-2.3-Windows.zip)　 ·　 [Попробовать JarvisAI](#jarvisai)　 ·　 [Другие проекты](#другие-проекты)
+
+[![Эверест в «Линии спуска»](projects/line-of-descent/screenshots/Эверест.png)](projects/line-of-descent/)
+
+</div>
 
 ## Линия спуска
 
-**2.3 · Windows x64 · Unity 6.7 · C++ · Blender**
+**Версия 2.3**　 /　 Windows x64　 /　 Unity 6.7 · C++ · Blender
 
-[![Линия спуска — Эверест](projects/line-of-descent/screenshots/Эверест.png)](projects/line-of-descent/)
+Выберите вершину, оглядитесь и проложите собственный маршрут. Можно пройти вдоль гребня пешком, спуститься в ущелье на лыжах и вернуться наверх на снегоходе. На выбор пять гор — Снежка, Говерла, Фудзи, Денали и Эверест.
 
-Спуск на лыжах, сноуборде или снегоходе без обязательного маршрута. Выбирайте между Снежкой, Говерлой, Фудзи, Денали и Эверестом. Для тренировки есть «Снежное плато» с трамплинами и отключёнными падениями.
+| Снежное плато | За рулём снегохода |
+| :--- | :--- |
+| ![Прыжок с трамплина](projects/line-of-descent/screenshots/parkJump.png) | ![Камера снегохода](projects/line-of-descent/screenshots/driver.png) |
+| Отрабатывайте трюки без падений. Нажмите **R**, чтобы сразу повторить спуск. | Переключайте передачи клавишами **Q** и **T**. Нажмите **F**, чтобы сменить вид. |
 
-**[Скачать игру для Windows · ZIP, 70 МБ](https://github.com/VisualCreator-c/main/raw/refs/heads/main/downloads/DescentLine-2.3-Windows.zip)** · [Управление](projects/line-of-descent/Управление%202.3.md) · [Исходники и сборка](projects/line-of-descent/)
+### Первый спуск
 
-Распакуйте архив целиком и запустите `DescentLine.exe` из папки `DescentLine-2.3`.
+1. **[Скачайте игру для Windows x64 · ZIP, 70 МБ](https://github.com/VisualCreator-c/main/raw/refs/heads/main/downloads/DescentLine-2.3-Windows.zip)** и распакуйте архив целиком.
+2. Запустите `DescentLine-2.3\DescentLine.exe`. Unity устанавливать не нужно.
+3. Выберите **Снежное плато → Сноуборд с вершины**. Нажмите **W**, чтобы отпустить тормоз. Доску разгонит склон.
+
+**A / D** — поворот　 ·　 **S** — тормоз　 ·　 **Пробел** — прыжок　 ·　 **M** — карта
+
+[Полное управление](projects/line-of-descent/Управление%202.3.md) · [Сборка и SHA-256](projects/line-of-descent/) · [Рельеф и пещеры](projects/line-of-descent/Tools/world.md) · [Звуки](projects/line-of-descent/Tools/sound-credits.md)
+
+---
 
 ## JarvisAI
 
-**Stage 6.7C RC75 · Windows 10/11 x64 · Python 3.11+**
+**Stage 6.7C · RC75**　 /　 Windows 10 и 11 x64　 /　 Python 3.11+
 
-Голосовой помощник для управления компьютером на русском и английском языках. Jarvis Core выполняет команды независимо от ИИ-чата. После загрузки движка и модели с чатом можно работать офлайн.
+Голосовой помощник для работы с компьютером. Голосом можно открыть приложение или найти файл, а в отдельном чате — обсудить код и текст. Команды работают независимо от модели для чата.
 
-[Исходники и настройка](projects/jarvis-ai/) · [Что изменилось в RC75](projects/jarvis-ai/RC75_REPORT.md) · [Архитектура](projects/jarvis-ai/ARCHITECTURE.md) · [Лицензии компонентов](projects/jarvis-ai/THIRD_PARTY_LICENSES.md)
+| Возможность | Как она работает |
+| :--- | :--- |
+| **Голосовые команды** | Jarvis Core обрабатывает команды на русском и английском. Распознавание и синтез речи выполняются на компьютере. |
+| **Локальный чат** | Загрузите движок и модель один раз, чтобы продолжать диалог без интернета. |
+| **Оформление RC75** | В новых профилях включена зимняя тема. В настройках можно изменить плотность снегопада или вернуть обычное оформление. |
 
-Чтобы посмотреть интерфейс в деморежиме, откройте PowerShell в корне локальной копии репозитория.
+### Знакомство с интерфейсом
+
+В деморежиме кнопка микрофона переключает состояния сферы. Откройте PowerShell в корне локальной копии репозитория и выполните команды.
 
 ```powershell
 cd projects\jarvis-ai
 .\scripts\dev_setup.ps1
 .\scripts\run.ps1 -Demo
 ```
+
+Для обычного запуска выполните `.\scripts\run.ps1` без параметра `-Demo`.
+
+[Настройка](projects/jarvis-ai/) · [Обновление до RC75](projects/jarvis-ai/RC75_REPORT.md) · [Сборка EXE](projects/jarvis-ai/RC73_REPORT.md) · [Архитектура](projects/jarvis-ai/ARCHITECTURE.md) · [Лицензии](projects/jarvis-ai/THIRD_PARTY_LICENSES.md)
+
+---
 
 ## Другие проекты
 
