@@ -1,0 +1,32 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.private.pem
+*.private.key
+*.pfx
+*.p12
+*.keystore
+*.user
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.log
+
+# Generated files
+/projects/line-of-descent/Unity/[Ll]ibrary/
+/projects/line-of-descent/Unity/[Tt]emp/
+/projects/line-of-descent/Unity/[Ll]ogs/
+/projects/line-of-descent/Unity/[Oo]bj/
+/projects/line-of-descent/Unity/[Bb]uild*/
+/projects/line-of-descent/Unity/UserSettings/
+/projects/line-of-descent/Unity/MemoryCaptures/
+/projects/line-of-descent/Unity/Recordings/
+/projects/line-of-descent/Unity/*.csproj
+/projects/line-of-descent/Unity/*.sln*
+/projects/line-of-descent/Build/
+/projects/line-of-descent/playtest/
+/projects/novogodniy-kanun/build/

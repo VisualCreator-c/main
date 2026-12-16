@@ -1,0 +1,11 @@
+*.blend binary
+*.bytes binary
+*.dll binary
+*.exe binary
+*.fbx binary
+*.ico binary
+*.jpg binary
+*.npz binary
+*.png binary
+*.wav binary
+*.zip binary
