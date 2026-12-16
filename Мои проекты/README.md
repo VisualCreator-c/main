@@ -6,4 +6,8 @@
 
 [Главная страница](MySite/index.html) · [Форма](MySite/form.html) · [Регистрация](MySite/register.html) · [Стили](MySite/style.css)
 
+## [Арена](arena/)
+
+В этой консольной игре можно выбрать противника и провести бой. Откройте терминал в папке `arena` и выполните `python Game1.py`.
+
 [Все проекты](../README.md)
